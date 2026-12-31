@@ -13,5 +13,10 @@ pipeline {
         stage('Deploy') {
             steps { sh 'docker compose -p odoo up -d' }
         }
+        stage('Health check') {
+            steps {
+                sh 'curl ...'
+            }
+        }
     }
 }
