@@ -15,7 +15,7 @@ pipeline {
         }
         stage('Health check') {
             steps {
-                sh 'curl ...'
+                sh 'curl -fsS --retry 30 --retry-delay 5 --retry-all-errors http://localhost:8069/web/health'
             }
         }
     }
